@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Compras</title>
+    <style>
+        body { font-family: Arial; background: #f4f4f4; display: flex; justify-content: center; }
+        .container { background: white; padding: 20px; border-radius: 8px; width: 500px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        .input-group { display: flex; gap: 10px; margin-bottom: 20px; }
+        input { padding: 10px; border: 1px solid #ddd; border-radius: 4px; }
+        button { cursor: pointer; border: none; border-radius: 4px; padding: 10px; color: white; }
+        .btn-add { background: #28a745; }
+        .btn-edit { background: #007bff; }
+        .btn-del { background: #dc3545; }
+        .item-row { display: flex; justify-content: space-between; align-items: center; padding: 10px; border-bottom: 1px solid #eee; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Lista de Compras</h2>
+        <div class="input-group">
+            <input type="text" id="nome" placeholder="Nome do produto">
+            <input type="number" id="valor" placeholder="Valor">
+            <button class="btn-add" onclick="salvar()">Adicionar Produto</button>
+        </div>
+        <input type="text" id="search" placeholder="Pesquisar..." oninput="carregarItems()" style="width: 95%; margin-bottom: 10px;">
+        <div id="lista"></div>
+    </div>
+
+    <script>
+        const api = "http://localhost:3000/items";
+        let editId = null;
+
+        async function carregarItems() {
+            const q = document.getElementById('search').value;
+            const res = await fetch(`${api}?q=${q}`);
+            const items = await res.json();
+            const lista = document.getElementById('lista');
+            lista.innerHTML = items.map(i => `
+                <div class="item-row">
+                    <span>${i.nome} - R$ ${i.valor.toFixed(2)}</span>
+                    <div>
+                        <button class="btn-edit" onclick="prepararEdicao('${i._id}', '${i.nome}', ${i.valor})">Editar</button>
+                        <button class="btn-del" onclick="excluir('${i._id}')">Excluir</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        async function salvar() {
+            const nome = document.getElementById('nome').value;
+            const valor = document.getElementById('valor').value;
+            const metodo = editId ? 'PUT' : 'POST';
+            const url = editId ? `${api}/${editId}` : api;
+
+            await fetch(url, {
+                method: metodo,
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ nome, valor })
+            });
+
+            limparCampos();
+            carregarItems();
+        }
+
+        function prepararEdicao(id, nome, valor) {
+            editId = id;
+            document.getElementById('nome').value = nome;
+            document.getElementById('valor').value = valor;
+        }
+
+        async function excluir(id) {
+            if(confirm("Deseja excluir?")) {
+                await fetch(`${api}/${id}`, { method: 'DELETE' });
+                carregarItems();
+            }
+        }
+
+        function limparCampos() {
+            editId = null;
+            document.getElementById('nome').value = '';
+            document.getElementById('valor').value = '';
+        }
+
+        carregarItems();
+    </script>
+</body>
+</html>

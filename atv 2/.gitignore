@@ -1,0 +1,23 @@
+# Dependências (sempre ignore a pasta node_modules)
+node_modules/
+
+# Saída da compilação do TypeScript
+dist/
+out/
+
+# Arquivos de log do NPM
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Configurações locais e variáveis de ambiente
+.env
+.env.local
+
+# Arquivos do Sistema Operacional
+.DS_Store
+Thumbs.db
+
+# Pastas de IDEs (opcional, mas recomendado)
+.vscode/
+.idea/
