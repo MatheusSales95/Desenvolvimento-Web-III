@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Consulta do Clima</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Consulte o clima</h1>
+    </header>
+
+    <section class="search-box">
+      <input
+        type="text"
+        id="cityInput"
+        placeholder="Digite o nome da cidade..."
+        autocomplete="off"
+      />
+      <button id="searchBtn" type="button">Buscar</button>
+    </section>
+
+    <div id="loading" class="loading hidden">Buscando...</div>
+    <div id="error" class="error hidden"></div>
+    <div id="result" class="result hidden"></div>
+
+    <footer>
+      <small>Dados fornecidos pela OpenWeatherMap</small>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
