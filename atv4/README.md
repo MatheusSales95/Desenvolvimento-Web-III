@@ -1,4 +1,4 @@
-# 🌤️ WeatherApp — Site de Consulta do Clima
+# WeatherApp — Site de Consulta do Clima
 
 Aplicação web em **TypeScript + Express** que consulta o clima em tempo real de qualquer cidade do mundo, integrando-se à API pública do **OpenWeatherMap**.
 
@@ -6,7 +6,7 @@ Aplicação web em **TypeScript + Express** que consulta o clima em tempo real d
 
 ---
 
-## 📋 Funcionalidades
+## Funcionalidades
 
 - ✅ Busca do clima por nome de cidade
 - ✅ Exibição de cidade, país, temperatura, sensação térmica, umidade, condição do tempo e ícone
@@ -18,7 +18,7 @@ Aplicação web em **TypeScript + Express** que consulta o clima em tempo real d
 
 ---
 
-## 🗂️ Estrutura do Projeto
+## Estrutura do Projeto
 
 ```
 weatherapp/
@@ -37,7 +37,7 @@ weatherapp/
 
 ---
 
-## 🚀 Como Executar
+## Como Executar
 
 ### 1. Instalar dependências
 
@@ -75,7 +75,7 @@ http://localhost:3000
 
 ---
 
-## 🔧 Tecnologias Utilizadas
+## Tecnologias Utilizadas
 
 | Tecnologia | Função |
 |------------|--------|
@@ -88,7 +88,7 @@ http://localhost:3000
 
 ---
 
-## 🌐 Endpoints
+## Endpoints
 
 | Método | Rota | Descrição |
 |--------|------|-----------|
@@ -111,7 +111,7 @@ http://localhost:3000
 
 ---
 
-## 🛡️ Tratamento de Erros
+## Tratamento de Erros
 
 | Situação | Status | Mensagem |
 |----------|--------|----------|
@@ -122,6 +122,6 @@ http://localhost:3000
 
 ---
 
-## 📌 Observação de Segurança
+## Observação de Segurança
 
 A `API_KEY` **nunca** é exposta no frontend. Toda chamada ao OpenWeatherMap acontece no backend (rota `/weather`), e o cliente apenas conversa com o seu próprio servidor.
